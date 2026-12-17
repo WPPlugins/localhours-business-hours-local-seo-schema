@@ -1,0 +1,170 @@
+/**
+ * LocalHours – admin styles.
+ */
+
+.localhours-hours-table .localhours-time-input {
+    width: 100px;
+}
+
+.localhours-hours-table td {
+    vertical-align: middle;
+}
+
+.localhours-hours-table .localhours-col-day {
+    width: 120px;
+}
+
+.localhours-hours-table .localhours-col-open {
+    width: 60px;
+}
+
+.localhours-hours-table .localhours-hint {
+    margin-left: 10px;
+}
+
+.localhours-holidays-table input[type="date"] {
+    width: 130px;
+}
+
+.localhours-holidays-table .localhours-holiday-dates {
+    white-space: nowrap;
+}
+
+.localhours-holidays-table .localhours-col-recurring {
+    width: 70px;
+    text-align: center;
+}
+
+.localhours-holidays-table .localhours-time-input {
+    width: 105px;
+}
+
+.localhours-holidays-table .localhours-holiday-times {
+    white-space: nowrap;
+}
+
+.localhours-holidays-table .localhours-window-sep {
+    margin: 0 5px;
+}
+
+.localhours-holidays-table .localhours-col-date {
+    width: 300px;
+}
+
+.localhours-holidays-table .localhours-col-status {
+    width: 130px;
+}
+
+.localhours-holidays-table .localhours-col-note {
+    width: 200px;
+}
+
+.localhours-holidays-table .localhours-col-remove {
+    width: 50px;
+}
+
+.localhours-holidays-table .localhours-remove-row {
+    color: #a00;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.localhours-holidays-table .localhours-remove-row:hover {
+    background: #fbeaea;
+    border-color: #d63638;
+}
+
+.localhours-past {
+    opacity: 0.5;
+}
+
+.localhours-section {
+    margin-top: 40px;
+}
+
+.localhours-subsection {
+    margin-top: 30px;
+}
+
+.localhours-doc-box {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.localhours-doc-box h3 {
+    margin-top: 25px;
+}
+
+.localhours-doc-box h3:first-child {
+    margin-top: 0;
+}
+
+.localhours-doc-code {
+    display: block;
+    background: #f0f0f1;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.localhours-doc-list {
+    margin: 10px 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.localhours-inactive {
+    opacity: 0.4;
+}
+
+.localhours-time-input.localhours-invalid {
+    border-color: #d63638;
+    box-shadow: 0 0 0 1px #d63638;
+}
+
+.localhours-next-day {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2271b1;
+    cursor: help;
+}
+
+.localhours-schema-conflict {
+    margin: 10px 0 0;
+}
+
+.localhours-csv-box {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 12px 20px 16px;
+    margin: 16px 0;
+    max-width: 960px;
+}
+
+.localhours-csv-box h3 {
+    margin-top: 8px;
+}
+
+.localhours-csv-preview {
+    max-width: 960px;
+    margin: 10px 0 14px;
+}
+
+.localhours-csv-preview .localhours-csv-skipped td {
+    color: #b32d2e;
+}
+
+.localhours-holidays-table .localhours-holiday-times {
+    white-space: nowrap;
+}
+
+/* Narrow screens: scroll the holiday table instead of squeezing the inputs. */
+@media screen and (max-width: 1280px) {
+    .localhours-holidays-table {
+        display: block;
+        overflow-x: auto;
+    }
+}

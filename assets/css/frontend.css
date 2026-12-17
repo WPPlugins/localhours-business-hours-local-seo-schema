@@ -1,0 +1,374 @@
+/**
+ * LocalHours – frontend styles.
+ *
+ * Primary text color and font are inherited from the theme.
+ * All configurable colors run through CSS custom properties
+ * which are overridden by the design settings.
+ */
+
+:root {
+    --localhours-text-muted: #666666; /* muted text (times, secondary info) */
+    --localhours-text-faint: #999999; /* faint text (notes) */
+    --localhours-closed:     #c62828; /* "Closed" text color */
+    --localhours-open-bg:    #e8f5e9; /* "Open now" badge background */
+    --localhours-open-text:  #2e7d32; /* "Open now" badge text */
+    --localhours-open-dot:   #4caf50; /* "Open now" badge dot */
+    --localhours-shut-bg:    #ffebee; /* "Currently closed" badge background */
+    --localhours-shut-text:  #c62828; /* "Currently closed" badge text */
+    --localhours-shut-dot:   #f44336; /* "Currently closed" badge dot */
+    --localhours-today-bg:   #000000; /* "Today" marker background */
+    --localhours-today-text: #ffffff; /* "Today" marker text */
+}
+
+/* Fallback for themes that don't define .screen-reader-text */
+.localhours-week caption.screen-reader-text,
+.localhours-holidays caption.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Hide empty p tags wpautop leaves around shortcodes (never paragraphs with content) */
+.localhours-week + p:empty,
+.localhours-today + p:empty,
+.localhours-holidays + p:empty,
+.localhours-compact + p:empty,
+p:empty:has(+ .localhours-week),
+p:empty:has(+ .localhours-today),
+p:empty:has(+ .localhours-holidays),
+p:empty:has(+ .localhours-compact) {
+    display: none;
+}
+
+/* Weekly overview */
+.localhours-week {
+    margin: 0 0 20px 0;
+}
+
+.localhours-title {
+    margin: 0 0 15px 0;
+    padding: 0;
+    line-height: 1.3;
+}
+
+.localhours-week-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+}
+
+.localhours-week-table tbody,
+.localhours-week-table tr {
+    border: none !important;
+}
+
+.localhours-week-table th,
+.localhours-week-table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border: none !important;
+}
+
+/* Day name inherits the theme text color */
+.localhours-day-name {
+    font-weight: 500;
+    width: 40%;
+    font-size: 1em;
+    white-space: nowrap;
+    text-align: left;
+    background: transparent;
+}
+
+/* Times in muted color */
+.localhours-day-hours {
+    text-align: right;
+    font-size: 0.95em;
+    color: var(--localhours-text-muted);
+}
+
+/* Today: stronger weight, color inherited from theme */
+.localhours-week-table tr.localhours-today-row .localhours-day-name {
+    font-weight: 600;
+}
+
+.localhours-week-table tr.localhours-today-row .localhours-day-hours {
+    font-weight: 500;
+    color: inherit;
+}
+
+.localhours-today-marker {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: var(--localhours-today-bg);
+    color: var(--localhours-today-text);
+}
+
+/* Holiday overlay in the weekly table */
+.localhours-holiday-line {
+    display: block;
+}
+
+.localhours-regular-line {
+    display: block;
+    font-size: 0.85em;
+    color: var(--localhours-text-muted);
+    margin-top: 4px;
+}
+
+.localhours-note-inline {
+    display: inline-block;
+    font-size: 0.85em;
+    color: var(--localhours-text-faint);
+    font-style: italic;
+    margin-left: 6px;
+}
+
+/* Closed */
+.localhours-closed {
+    color: var(--localhours-closed);
+    font-weight: 500;
+}
+
+/* Today shortcode */
+.localhours-today {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px 0;
+}
+
+.localhours-today-day {
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.localhours-today-hours {
+    font-weight: 400;
+    color: var(--localhours-text-muted);
+}
+
+.localhours-today-note {
+    color: var(--localhours-text-faint);
+    font-size: 0.9em;
+}
+
+/* Status badge */
+.localhours-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8em;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-left: 8px;
+}
+
+.localhours-status::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.localhours-status.localhours-open {
+    background: var(--localhours-open-bg);
+    color: var(--localhours-open-text);
+}
+
+.localhours-status.localhours-open::before {
+    background: var(--localhours-open-dot);
+}
+
+.localhours-status.localhours-shut {
+    background: var(--localhours-shut-bg);
+    color: var(--localhours-shut-text);
+}
+
+.localhours-status.localhours-shut::before {
+    background: var(--localhours-shut-dot);
+}
+
+/* "Opens soon / Closes soon": pulsing dot */
+.localhours-status.localhours-soon::before {
+    animation: localhours-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes localhours-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .localhours-status.localhours-soon::before {
+        animation: none;
+    }
+}
+
+/* Holidays list */
+.localhours-holidays {
+    margin: 0 0 20px 0;
+}
+
+.localhours-holidays-list {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+}
+
+.localhours-holidays-list tbody,
+.localhours-holidays-list tr {
+    border: none !important;
+}
+
+.localhours-holidays-list td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border: none !important;
+}
+
+/* Date inherits the theme text color */
+.localhours-holiday-date {
+    font-weight: 500;
+    font-size: 0.95em;
+    width: 50%;
+}
+
+.localhours-holiday-info {
+    text-align: right;
+    color: var(--localhours-text-muted);
+    font-size: 0.95em;
+}
+
+.localhours-holiday-note {
+    color: var(--localhours-text-faint);
+    font-size: 0.85em;
+    margin-left: 8px;
+}
+
+/* Zebra stripes (activated via inline CSS when configured) */
+.localhours-week-table tr:nth-child(odd),
+.localhours-holidays-list tr:nth-child(odd) {
+    background-color: transparent;
+}
+
+/* Compact variant (footer/sidebar) */
+.localhours-compact {
+    margin: 0 0 20px 0;
+}
+
+.localhours-compact .localhours-title {
+    margin: 0 0 10px 0;
+    padding: 0;
+}
+
+.localhours-compact-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.localhours-compact-status .localhours-status {
+    margin-left: 0;
+}
+
+.localhours-compact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.localhours-compact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 3px 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.localhours-compact-day {
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.localhours-compact-hours {
+    color: var(--localhours-text-muted);
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .localhours-week-table th,
+    .localhours-week-table td {
+        font-size: 0.9em;
+    }
+
+    .localhours-today-marker {
+        font-size: 0.65em;
+        padding: 2px 5px;
+        margin-left: 5px;
+    }
+
+    .localhours-regular-line {
+        font-size: 0.8em;
+    }
+
+    .localhours-today {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .localhours-status {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .localhours-holidays-list td {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 15px;
+    }
+
+    .localhours-holidays-list tr td:first-child {
+        padding-bottom: 4px;
+        padding-top: 12px;
+    }
+
+    .localhours-holidays-list tr td:last-child {
+        padding-top: 0;
+        padding-bottom: 12px;
+    }
+
+    .localhours-holiday-date {
+        width: 100%;
+        font-weight: 600;
+    }
+
+    .localhours-holiday-info {
+        text-align: left;
+    }
+
+    .localhours-holiday-note {
+        display: block;
+        margin-left: 0;
+        margin-top: 2px;
+    }
+}
